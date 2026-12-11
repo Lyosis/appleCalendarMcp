@@ -22,7 +22,7 @@ func embeddedPlist(_ path: String) -> [LinkerSetting] {
 }
 
 let package = Package(
-    name: "apple-calendar-mcp",
+    name: "kalends-mcp",
     // The window is localised; the command line, the logs and the MCP tool
     // descriptions stay in English — the tool descriptions are read by models,
     // and the diagnostics end up in public issues.
@@ -38,11 +38,11 @@ let package = Package(
     ],
     products: [
         // Runs as a launch agent, holds the calendar permission.
-        .executable(name: "apple-calendar-mcp", targets: ["AppleCalendarMCP"]),
+        .executable(name: "kalends-mcp", targets: ["AppleCalendarMCP"]),
         // Spawned by the MCP client, forwards messages to the helper.
-        .executable(name: "apple-calendar-mcp-bridge", targets: ["AppleCalendarBridge"]),
+        .executable(name: "kalends-mcp-bridge", targets: ["AppleCalendarBridge"]),
         // The bundle's main executable: the window where setup happens.
-        .executable(name: "AppleCalendarMCP", targets: ["AppleCalendarMCPApp"]),
+        .executable(name: "Kalends", targets: ["AppleCalendarMCPApp"]),
     ],
     targets: [
         .target(

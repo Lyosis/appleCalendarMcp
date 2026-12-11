@@ -3,11 +3,11 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleIdentifier</key>
-	<string>com.wilfrid.B.apple-calendar-mcp.bridge</string>
+	<string>com.wilfrid.B.kalends.bridge</string>
 	<key>CFBundleName</key>
-	<string>apple-calendar-mcp-bridge</string>
+	<string>kalends-mcp-bridge</string>
 	<key>CFBundleExecutable</key>
-	<string>apple-calendar-mcp-bridge</string>
+	<string>kalends-mcp-bridge</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<!-- Must equal serverVersion (Version.swift): VersionTests fails on drift in

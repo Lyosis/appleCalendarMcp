@@ -19,7 +19,7 @@ actor WriteJournal {
     }
 
     static let defaultURL = FileManager.default.homeDirectoryForCurrentUser
-        .appending(path: "Library/Logs/apple-calendar-mcp-writes.log")
+        .appending(path: "Library/Logs/kalends-writes.log")
 
     private let url: URL
 

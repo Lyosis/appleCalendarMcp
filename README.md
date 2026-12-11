@@ -1,8 +1,8 @@
-# apple-calendar-mcp
+# Kalends
 
-An MCP server that gives Claude access to the Calendar app on macOS — iCloud
-calendars included — the way the Google Calendar connector does, but reading
-the calendar database already on your Mac rather than a web API.
+A calendar MCP server for macOS. Kalends gives Claude access to the Calendar
+app — iCloud calendars included — the way the Google Calendar connector does,
+but reading the calendar database already on your Mac rather than a web API.
 
 > **Status: work in progress. No installer yet.**
 > The architecture, the permission model, all eight tools and the client
@@ -24,7 +24,7 @@ the calendar database already on your Mac rather than a web API.
 | `update_event` | only the fields you pass; one occurrence, it and the later ones, or the series — said explicitly |
 | `delete_event` | one event — or one recurring series, when `span` says so — per call; requires `confirm: true` |
 
-Every change is appended to `~/Library/Logs/apple-calendar-mcp-writes.log`.
+Every change is appended to `~/Library/Logs/kalends-writes.log`.
 
 Timestamps are ISO 8601 and parsed strictly: `2026-09-04T14:30:00+02:00`, the
 same with `Z` or `+0200`, or without an offset — then in the Mac's time zone —
@@ -107,7 +107,7 @@ out what each check covers, and the four things none of them do.
 
 ## The setup window
 
-Opening `AppleCalendarMCP.app` shows the two things that have to be true —
+Opening `Kalends.app` shows the two things that have to be true —
 calendar access and the helper registered — each one a reading taken from the
 system rather than a checkbox recording what was once done, so revoking a
 permission in System Settings shows up here the next time the window is opened.
@@ -143,15 +143,15 @@ are read by models, and diagnostics end up in public issues.
 
 ```sh
 Scripts/build-app.sh --sign "Your Developer ID"     # builds and installs to ~/Applications
-"$HOME/Applications/AppleCalendarMCP.app/Contents/MacOS/apple-calendar-mcp" --register-agent
+"$HOME/Applications/Kalends.app/Contents/MacOS/kalends-mcp" --register-agent
 ```
 
 Then add the bridge to Claude Desktop's configuration,
 `~/Library/Application Support/Claude/claude_desktop_config.json`:
 
 ```json
-"apple-calendar": {
-  "command": "/Users/you/Applications/AppleCalendarMCP.app/Contents/MacOS/apple-calendar-mcp-bridge"
+"kalends": {
+  "command": "/Users/you/Applications/Kalends.app/Contents/MacOS/kalends-mcp-bridge"
 }
 ```
 
@@ -207,13 +207,13 @@ launchd log rather than the printed state.
 Unregister before moving or rebuilding the bundle:
 
 ```sh
-AppleCalendarMCP.app/Contents/MacOS/apple-calendar-mcp --unregister-agent
+Kalends.app/Contents/MacOS/kalends-mcp --unregister-agent
 ```
 
 If a stale registration survives that, remove the job from the domain:
 
 ```sh
-launchctl bootout gui/$UID/com.wilfrid.B.apple-calendar-mcp.agent
+launchctl bootout gui/$UID/com.wilfrid.B.kalends.agent
 ```
 
 For the same reason, install the helper app at its final location before
@@ -232,7 +232,7 @@ range limits, free-slot arithmetic, the `span` values and the tool catalogue.
 They do not touch EventKit — that needs a granted helper and a test calendar.
 
 ```sh
-swift test --scratch-path /tmp/apple-calendar-mcp-tests
+swift test --scratch-path /tmp/kalends-mcp-tests
 ```
 
 The scratch path matters in a checkout inside iCloud Drive, for the reason the
@@ -257,16 +257,16 @@ having removed the service, not the cause, so read the launchd log from the
 first launch onwards:
 
 ```sh
-log show --last 10m --predicate 'process == "launchd" AND eventMessage CONTAINS "apple-calendar-mcp"'
+log show --last 10m --predicate 'process == "launchd" AND eventMessage CONTAINS "kalends"'
 ```
 
 The binary itself is fine — it runs from a shell. What cleared it was a full
 re-registration from the **new** binary:
 
 ```sh
-AppleCalendarMCP.app/Contents/MacOS/apple-calendar-mcp --unregister-agent
-launchctl bootout gui/$UID/com.wilfrid.B.apple-calendar-mcp.agent   # "No such process" just means nothing was left
-AppleCalendarMCP.app/Contents/MacOS/apple-calendar-mcp --register-agent
+Kalends.app/Contents/MacOS/kalends-mcp --unregister-agent
+launchctl bootout gui/$UID/com.wilfrid.B.kalends.agent   # "No such process" just means nothing was left
+Kalends.app/Contents/MacOS/kalends-mcp --register-agent
 ```
 
 Why the first registration inherited a constraint the new signature did not
@@ -287,7 +287,7 @@ silently, exactly as described above.
 So the first thing to run when anything goes wrong is:
 
 ```sh
-apple-calendar-mcp --selftest
+kalends-mcp --selftest
 ```
 
 It reports the agent's authorization status — not the terminal's: it runs
@@ -322,3 +322,10 @@ refuses to sign ad-hoc over a certificate-signed one.
 ## Licence
 
 MIT — see [LICENSE](LICENSE).
+
+## Trademarks
+
+Kalends is an independent project. It is not affiliated with, authorised,
+sponsored or otherwise approved by Apple Inc. Calendar is the macOS app it works
+with; Mac, macOS and iCloud are trademarks of Apple Inc., registered in the U.S.
+and other countries and regions.

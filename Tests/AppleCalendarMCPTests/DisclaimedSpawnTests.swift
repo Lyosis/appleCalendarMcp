@@ -26,7 +26,7 @@ struct DisclaimedSpawnTests {
 
     @Test("A program that does not exist is not started")
     func missing() {
-        guard case .notStarted = DisclaimedSpawn.run("/nonexistent/apple-calendar-mcp", arguments: []) else {
+        guard case .notStarted = DisclaimedSpawn.run("/nonexistent/kalends-mcp", arguments: []) else {
             Issue.record("expected notStarted")
             return
         }

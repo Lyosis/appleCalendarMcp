@@ -58,7 +58,7 @@ actor Server {
             "protocolVersion": .string(agreed),
             "capabilities": .object(["tools": .object([:])]),
             "serverInfo": .object([
-                "name": "apple-calendar-mcp",
+                "name": "kalends",
                 "version": .string(serverVersion),
             ]),
         ])

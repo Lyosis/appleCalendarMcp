@@ -8,7 +8,7 @@ struct AccessAdviceTests {
     @Test("No decision yet sends the person to the app, and promises no prompt")
     func notDetermined() {
         let advice = AccessState.notDetermined.adviceForClient
-        #expect(advice.contains("AppleCalendarMCP.app"))
+        #expect(advice.contains("Kalends.app"))
         #expect(!advice.contains("will ask"))
     }
 

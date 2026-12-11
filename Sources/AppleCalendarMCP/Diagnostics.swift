@@ -30,7 +30,7 @@ func runSelfTest(attribution: SelfTestAttribution) async -> Bool {
         if ok == false { passed = false }
     }
 
-    print("apple-calendar-mcp \(serverVersion) — selftest")
+    print("Kalends \(serverVersion) — selftest")
     print("")
 
     // MARK: Identity — who the system thinks is asking
@@ -73,7 +73,7 @@ func runSelfTest(attribution: SelfTestAttribution) async -> Bool {
     // The helper accepts only peers carrying this exact signing identifier.
     // If the bridge beside it was signed under another one, every connection
     // is refused, and the log is the only place that would say why.
-    let bridge = Bundle.main.bundleURL.appending(path: "Contents/MacOS/apple-calendar-mcp-bridge")
+    let bridge = Bundle.main.bundleURL.appending(path: "Contents/MacOS/kalends-mcp-bridge")
     if FileManager.default.fileExists(atPath: bridge.path(percentEncoded: false)) {
         let found = signingIdentifier(ofExecutableAt: bridge)
         check(
@@ -121,7 +121,7 @@ func runSelfTest(attribution: SelfTestAttribution) async -> Bool {
         // Judging the caller's permission would report a fault that is not
         // there — or hide one that is.
         check("status", "\(state.rawValue) — the caller's, not the agent's", ok: nil)
-        print("  ...  ask Claude to run check_access, or open AppleCalendarMCP.app, for the agent's")
+        print("  ...  ask Claude to run check_access, or open Kalends.app, for the agent's")
         print("")
         print("selftest INCOMPLETE — the agent's permission could not be measured from here")
         return false
@@ -129,7 +129,7 @@ func runSelfTest(attribution: SelfTestAttribution) async -> Bool {
     check("status", state.rawValue, ok: state.canRead)
     check("meaning", state.explanation, ok: nil)
     if state == .notDetermined {
-        print("  ...  no decision recorded; open AppleCalendarMCP.app to grant access")
+        print("  ...  no decision recorded; open Kalends.app to grant access")
     }
     print("")
 

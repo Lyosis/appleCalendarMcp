@@ -12,7 +12,7 @@ extension AccessState {
         case .notDetermined:
             """
             Calendar access has not been granted yet. Ask the person to open \
-            AppleCalendarMCP.app and grant it there; this server never asks for it.
+            Kalends.app and grant it there; this server never asks for it.
             """
         default:
             explanation
@@ -30,14 +30,14 @@ extension AccessState {
     /// `FreshAccessState.Outcome.unconfirmed`.
     static let unconfirmed = """
         Calendar access could not be confirmed, so this call was refused. Run \
-        `apple-calendar-mcp --selftest` and include its output in a bug report.
+        `kalends-mcp --selftest` and include its output in a bug report.
         """
 
     /// A server that started after the grant still cannot read, while a new
     /// process can: the two are not attributed to the same app.
     static let disagreement = """
         This server cannot read the calendar, yet a new process started by it \
-        can. Run `apple-calendar-mcp --selftest` and include its output in a \
+        can. Run `kalends-mcp --selftest` and include its output in a \
         bug report.
         """
 }

@@ -7,7 +7,7 @@ import ServiceManagement
 /// *calling* bundle's `Contents/Library/LaunchAgents`, so these only work from
 /// an executable running inside the helper app bundle.
 public enum ServiceControl {
-    public static let agentPlistName = "com.wilfrid.B.apple-calendar-mcp.agent.plist"
+    public static let agentPlistName = "com.wilfrid.B.kalends.agent.plist"
 
     private static var agent: SMAppService {
         SMAppService.agent(plistName: agentPlistName)

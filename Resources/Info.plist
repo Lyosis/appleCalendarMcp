@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleIdentifier</key>
-	<string>com.wilfrid.B.apple-calendar-mcp</string>
+	<string>com.wilfrid.B.kalends</string>
 	<!-- Without these, macOS reads the bundle as English-only and forces the
 	     whole process to English — including the window's own string catalog,
 	     which lives in a nested resource bundle and would never be consulted. -->
@@ -15,9 +15,9 @@
 		<string>fr</string>
 	</array>
 	<key>CFBundleName</key>
-	<string>apple-calendar-mcp</string>
+	<string>Kalends</string>
 	<key>CFBundleExecutable</key>
-	<string>AppleCalendarMCP</string>
+	<string>Kalends</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<!-- Must equal serverVersion (Version.swift): VersionTests fails on drift in
@@ -33,6 +33,6 @@
 	     to present the system permission prompt. The launch agent is a separate
 	     executable started by launchd, so it gets no dock icon regardless. -->
 	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>apple-calendar-mcp lets your assistant read your calendars and create, edit or delete events on your behalf.</string>
+	<string>Kalends lets your assistant read your calendars and create, edit or delete events on your behalf.</string>
 </dict>
 </plist>
