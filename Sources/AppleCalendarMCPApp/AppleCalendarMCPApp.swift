@@ -9,7 +9,7 @@ import SwiftUI
 @main
 struct AppleCalendarMCPApp: App {
     var body: some Scene {
-        Window("Apple Calendar for MCP", id: "setup") {
+        Window("Kalends", id: "setup") {
             SetupWindow()
         }
         .windowResizability(.contentSize)

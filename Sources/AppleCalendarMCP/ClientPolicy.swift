@@ -70,7 +70,7 @@ enum ClientPolicy {
     /// What the client is told when it is refused. The detail — which process
     /// was where — goes to the log, not to the model.
     static let refusalMessage = """
-        apple-calendar-mcp accepts only Claude Desktop as its client, and this \
+        Kalends accepts only Claude Desktop as its client, and this \
         connection did not come from it. See SECURITY.md in the project's repository.
         """
 

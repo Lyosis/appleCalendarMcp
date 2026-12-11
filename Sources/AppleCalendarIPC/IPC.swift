@@ -5,14 +5,14 @@ import os
 ///
 /// This must stay identical to the `MachServices` key in the launch agent's
 /// property list; the two are a single contract expressed in two places.
-public let machServiceName = "com.wilfrid.B.apple-calendar-mcp.agent"
+public let machServiceName = "com.wilfrid.B.kalends.agent"
 
 /// The signing identifier the helper requires of every peer: the bridge's.
 ///
 /// This must stay identical to `CFBundleIdentifier` in `Resources/BridgeInfo.plist`,
 /// which is where codesign takes it from. Scripts/build-app.sh refuses a bundle
 /// whose bridge was signed under any other identifier, and `--selftest` fails.
-public let bridgeSigningIdentifier = "com.wilfrid.B.apple-calendar-mcp.bridge"
+public let bridgeSigningIdentifier = "com.wilfrid.B.kalends.bridge"
 
 /// Keys of the XPC dictionary carrying one MCP message each way.
 public enum IPCKey {
@@ -22,7 +22,7 @@ public enum IPCKey {
     public static let response = "response"
 }
 
-private let logger = Logger(subsystem: "com.wilfrid.B.apple-calendar-mcp", category: "mcp")
+private let logger = Logger(subsystem: "com.wilfrid.B.kalends", category: "mcp")
 
 /// Diagnostics channel.
 ///
@@ -30,7 +30,7 @@ private let logger = Logger(subsystem: "com.wilfrid.B.apple-calendar-mcp", categ
 /// so a helper that only wrote there would refuse connections for reasons
 /// nobody could ever read. Recover them with
 ///
-///     log show --last 5m --predicate 'subsystem == "com.wilfrid.B.apple-calendar-mcp"'
+///     log show --last 5m --predicate 'subsystem == "com.wilfrid.B.kalends"'
 ///
 /// Never stdout: on the bridge side that is the MCP protocol stream, and one
 /// stray line there breaks the client's parser.
@@ -38,7 +38,7 @@ public func log(_ message: String) {
     // Marked public because these are our own diagnostics — process paths and
     // refusal reasons, never calendar content, which must stay out of the log.
     logger.notice("\(message, privacy: .public)")
-    let line = "[apple-calendar-mcp] \(message)\n"
+    let line = "[kalends] \(message)\n"
     try? FileHandle.standardError.write(contentsOf: Data(line.utf8))
 }
 

@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Builds AppleCalendarMCP.app: the helper agent, the bridge, and the launch
+# Builds Kalends.app: the helper agent, the bridge, and the launch
 # agent property list, in one signed bundle.
 #
 #   Scripts/build-app.sh [--release] [--sign <identity>] [--install <dir>]
@@ -44,9 +44,9 @@ done
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 ENTITLEMENTS="$ROOT/Resources/AppleCalendarMCP.entitlements"
-STAGE="$(mktemp -d /tmp/apple-calendar-mcp-build.XXXXXX)"
-APP="$STAGE/AppleCalendarMCP.app"
-DESTINATION="$INSTALL_DIR/AppleCalendarMCP.app"
+STAGE="$(mktemp -d /tmp/kalends-mcp-build.XXXXXX)"
+APP="$STAGE/Kalends.app"
+DESTINATION="$INSTALL_DIR/Kalends.app"
 
 trap 'rm -rf "$STAGE"' EXIT
 
@@ -63,7 +63,7 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Library/LaunchAgents" "$APP/Conten
 # resource bundle beside the binaries; Bundle.module finds it in the app's
 # Resources folder, and without it every label silently falls back to its
 # English key.
-RESOURCE_BUNDLE="$BIN/apple-calendar-mcp_AppleCalendarMCPApp.bundle"
+RESOURCE_BUNDLE="$BIN/kalends-mcp_AppleCalendarMCPApp.bundle"
 test -d "$RESOURCE_BUNDLE" || {
 	echo "the window's resource bundle is missing from $BIN" >&2
 	exit 1
@@ -75,9 +75,9 @@ cp -R "$RESOURCE_BUNDLE" "$APP/Contents/Resources/"
 # macOS the app speaks French at all — without it the process runs in English
 # and never consults the window's catalog.
 cp -R "$ROOT/Resources/"*.lproj "$APP/Contents/Resources/"
-cp "$BIN/AppleCalendarMCP" "$APP/Contents/MacOS/"
-cp "$BIN/apple-calendar-mcp" "$APP/Contents/MacOS/"
-cp "$BIN/apple-calendar-mcp-bridge" "$APP/Contents/MacOS/"
+cp "$BIN/Kalends" "$APP/Contents/MacOS/"
+cp "$BIN/kalends-mcp" "$APP/Contents/MacOS/"
+cp "$BIN/kalends-mcp-bridge" "$APP/Contents/MacOS/"
 cp "$ROOT/Resources/Info.plist" "$APP/Contents/Info.plist"
 cp "$ROOT/Resources/LaunchAgents/"*.plist "$APP/Contents/Library/LaunchAgents/"
 xattr -cr "$APP"
@@ -141,9 +141,9 @@ echo "==> signing ($IDENTITY)"
 # a nested resource without re-signing it, so the bridge would keep SwiftPM's
 # ad-hoc signature — and the helper, which requires its peers to share its team
 # identifier, would refuse it.
-codesign --force --options runtime "$TIMESTAMP" --sign "$IDENTITY" "$APP/Contents/MacOS/apple-calendar-mcp-bridge"
-codesign --force --options runtime "$TIMESTAMP" --entitlements "$ENTITLEMENTS" --sign "$IDENTITY" "$APP/Contents/MacOS/apple-calendar-mcp"
-codesign --force --options runtime "$TIMESTAMP" --entitlements "$ENTITLEMENTS" --sign "$IDENTITY" "$APP/Contents/MacOS/AppleCalendarMCP"
+codesign --force --options runtime "$TIMESTAMP" --sign "$IDENTITY" "$APP/Contents/MacOS/kalends-mcp-bridge"
+codesign --force --options runtime "$TIMESTAMP" --entitlements "$ENTITLEMENTS" --sign "$IDENTITY" "$APP/Contents/MacOS/kalends-mcp"
+codesign --force --options runtime "$TIMESTAMP" --entitlements "$ENTITLEMENTS" --sign "$IDENTITY" "$APP/Contents/MacOS/Kalends"
 # Signing the bundle re-signs its main executable, the window. Without the
 # entitlements here too, the line above is silently undone.
 codesign --force --options runtime "$TIMESTAMP" --entitlements "$ENTITLEMENTS" --sign "$IDENTITY" "$APP"
@@ -166,7 +166,7 @@ done
 # The helper also requires the bridge's exact signing identifier. codesign takes
 # it from the bridge's embedded plist, the helper from a constant in the source:
 # three places that must agree, and a mismatch refuses every connection.
-BRIDGE_SIGNED_AS="$(codesign -dv "$APP/Contents/MacOS/apple-calendar-mcp-bridge" 2>&1 | sed -n 's/^Identifier=//p')"
+BRIDGE_SIGNED_AS="$(codesign -dv "$APP/Contents/MacOS/kalends-mcp-bridge" 2>&1 | sed -n 's/^Identifier=//p')"
 BRIDGE_IN_PLIST="$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$ROOT/Resources/BridgeInfo.plist")"
 BRIDGE_IN_CODE="$(sed -n 's/^public let bridgeSigningIdentifier = "\(.*\)"$/\1/p' "$ROOT/Sources/AppleCalendarIPC/IPC.swift")"
 if [ "$BRIDGE_SIGNED_AS" != "$BRIDGE_IN_PLIST" ] || [ "$BRIDGE_SIGNED_AS" != "$BRIDGE_IN_CODE" ]; then
@@ -195,10 +195,10 @@ fi
 
 # The calendar entitlement, on exactly the executables that use EventKit. Its
 # absence fails without a sound: the request goes out, no prompt ever appears.
-for EXECUTABLE in AppleCalendarMCP apple-calendar-mcp apple-calendar-mcp-bridge; do
+for EXECUTABLE in Kalends kalends-mcp kalends-mcp-bridge; do
 	GRANTED="$(codesign -d --entitlements - --xml "$APP/Contents/MacOS/$EXECUTABLE" 2>/dev/null)"
 	if grep -q "personal-information.calendars" <<<"$GRANTED"; then HAS=yes; else HAS=no; fi
-	if [ "$EXECUTABLE" = "apple-calendar-mcp-bridge" ]; then WANT=no; else WANT=yes; fi
+	if [ "$EXECUTABLE" = "kalends-mcp-bridge" ]; then WANT=no; else WANT=yes; fi
 	if [ "$HAS" != "$WANT" ]; then
 		echo "$EXECUTABLE: calendar entitlement present=$HAS, expected=$WANT" >&2
 		exit 1
@@ -208,13 +208,13 @@ done
 # A localisation that is declared but not shipped is worse than none: every
 # label falls back to its English key and nothing says why. English is the base
 # language, so it has no table of its own — only the translations do.
-FRENCH="$APP/Contents/Resources/apple-calendar-mcp_AppleCalendarMCPApp.bundle/Contents/Resources/fr.lproj/Localizable.strings"
+FRENCH="$APP/Contents/Resources/kalends-mcp_AppleCalendarMCPApp.bundle/Contents/Resources/fr.lproj/Localizable.strings"
 test -s "$FRENCH" || { echo "the window is missing its French localisation" >&2; exit 1; }
 
-PLIST="$APP/Contents/Library/LaunchAgents/com.wilfrid.B.apple-calendar-mcp.agent.plist"
+PLIST="$APP/Contents/Library/LaunchAgents/com.wilfrid.B.kalends.agent.plist"
 test -f "$PLIST" || { echo "the launch agent plist is missing from the bundle" >&2; exit 1; }
 VERSION_IN_PLIST="$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$APP/Contents/Info.plist")"
-VERSION_IN_CODE="$("$APP/Contents/MacOS/apple-calendar-mcp" --version)"
+VERSION_IN_CODE="$("$APP/Contents/MacOS/kalends-mcp" --version)"
 if [ "$VERSION_IN_PLIST" != "$VERSION_IN_CODE" ]; then
 	echo "version drift: plist says $VERSION_IN_PLIST, the binary says $VERSION_IN_CODE" >&2
 	exit 1
@@ -223,9 +223,9 @@ fi
 # An installed copy must be unregistered before it is replaced: launchd binds
 # the agent to the bundle path present at registration, and silently refuses
 # the job afterwards if that path has changed underneath it.
-if [ -x "$DESTINATION/Contents/MacOS/apple-calendar-mcp" ]; then
+if [ -x "$DESTINATION/Contents/MacOS/kalends-mcp" ]; then
 	echo "==> unregistering the installed copy"
-	"$DESTINATION/Contents/MacOS/apple-calendar-mcp" --unregister-agent >/dev/null 2>&1 || true
+	"$DESTINATION/Contents/MacOS/kalends-mcp" --unregister-agent >/dev/null 2>&1 || true
 fi
 
 echo "==> installing to $DESTINATION"
@@ -243,5 +243,5 @@ echo "signed   $(sed -n '/^Authority=/{s/^Authority=//p;q;}' <<<"$INSTALLED")"
 echo "         $(sed -En '/^(Signature|Timestamp)=/{p;q;}' <<<"$INSTALLED")"
 echo
 echo "next:"
-echo "  '$DESTINATION/Contents/MacOS/apple-calendar-mcp' --register-agent"
-echo "  bridge: $DESTINATION/Contents/MacOS/apple-calendar-mcp-bridge"
+echo "  '$DESTINATION/Contents/MacOS/kalends-mcp' --register-agent"
+echo "  bridge: $DESTINATION/Contents/MacOS/kalends-mcp-bridge"

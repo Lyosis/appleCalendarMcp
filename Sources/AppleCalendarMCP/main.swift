@@ -12,20 +12,20 @@ if arguments.contains("--version") {
 
 if arguments.contains("--help") || arguments.contains("-h") {
     print("""
-        apple-calendar-mcp \(serverVersion)
+        kalends-mcp \(serverVersion)
         An MCP server for the Calendar app on macOS, iCloud calendars included.
 
         Usage:
-          apple-calendar-mcp              Serve MCP over XPC. This is how launchd starts
+          kalends-mcp                     Serve MCP over XPC. This is how launchd starts
                                           the agent; MCP clients run the bridge instead.
-          apple-calendar-mcp --selftest   Report identity, permission state and how many
+          kalends-mcp --selftest          Report identity, permission state and how many
                                           calendars are visible, measured for this
                                           bundle — the agent — not for the terminal
                                           running it. Exits non-zero if anything is
                                           wrong or could not be measured.
-          apple-calendar-mcp --version    Print the version.
+          kalends-mcp --version           Print the version.
 
-        Calendar access is granted from the AppleCalendarMCP window, not from here.
+        Calendar access is granted from the Kalends window, not from here.
         The agent checks it afresh on every call, so withdrawing it takes effect
         on the next one, and restarts on its own to pick up a grant made while
         it runs.

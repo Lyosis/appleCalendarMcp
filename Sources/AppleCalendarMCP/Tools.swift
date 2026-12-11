@@ -24,7 +24,7 @@ extension Server {
                     Report whether this server may read and write Calendar events, and \
                     what to do about it if not. Use this first when another calendar \
                     tool fails. It never asks for access: the person grants it from \
-                    the AppleCalendarMCP app.
+                    the Kalends app.
                     """,
                     properties: [:]),
                 tool(
@@ -240,7 +240,7 @@ extension Server {
         case .proceed:
             return (fresh, nil)
         case .refuse(let state):
-            return (state, "\(state.adviceForClient) Run `apple-calendar-mcp --selftest` to see the details.")
+            return (state, "\(state.adviceForClient) Run `kalends-mcp --selftest` to see the details.")
         case .unconfirmed:
             return (nil, AccessState.unconfirmed)
         case .restart:

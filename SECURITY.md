@@ -82,7 +82,7 @@ JSON-RPC error (`-32001`) saying that only Claude Desktop is accepted. Which
 process was where goes to the log, not to the model:
 
 ```sh
-log show --last 10m --predicate 'subsystem == "com.wilfrid.B.apple-calendar-mcp"'
+log show --last 10m --predicate 'subsystem == "com.wilfrid.B.kalends"'
 ```
 
 **Together**, these mean a local attacker has to run code inside Claude
@@ -108,7 +108,7 @@ Three things address that. Only the second is a control, and a narrow one:
   an app — a shortcut, a script — when you click it in Calendar. It can still
   leave an ordinary web link.
 - Every create, update and delete is appended to
-  `~/Library/Logs/apple-calendar-mcp-writes.log`, with a timestamp, the span,
+  `~/Library/Logs/kalends-writes.log`, with a timestamp, the span,
   and for each event its identifier, title, times, calendar and how it
   repeats. An update records the event as it was and as it is, so a change
   can be put back by hand, and when it splits a series, the part left behind
@@ -133,7 +133,7 @@ it to the policy — not a setting.
 Claude Desktop 3.6556.2, and again with 4.29.0. If Anthropic renames
 `disclaimer`, puts another process in the chain, signs under another team or
 starts servers other than as `disclaimer … -- <program>`, every connection is
-refused — loudly, with the error above, not silently. `apple-calendar-mcp --selftest`
+refused — loudly, with the error above, not silently. `kalends-mcp --selftest`
 checks the installed Claude Desktop against the policy, so a signing change
 shows up there first.
 
@@ -151,7 +151,7 @@ as easily as anything else. It can also call it repeatedly. `confirm` and
 **The permission model rests on undocumented behaviour.** See the README: macOS
 attributes a privacy request to the responsible process up the launch chain,
 Apple documents this nowhere, and if it changes, access stops being granted
-silently. Run `apple-calendar-mcp --selftest` when anything misbehaves.
+silently. Run `kalends-mcp --selftest` when anything misbehaves.
 
 **The selftest relies on a private call.** To measure the agent's permission
 rather than the terminal's, `--selftest` starts itself again with

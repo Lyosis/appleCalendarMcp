@@ -30,13 +30,13 @@ final class SetupModel {
     /// the app and cannot drift from the helper it talks to.
     var bridgePath: String {
         Bundle.main.bundleURL
-            .appending(path: "Contents/MacOS/apple-calendar-mcp-bridge")
+            .appending(path: "Contents/MacOS/kalends-mcp-bridge")
             .path(percentEncoded: false)
     }
 
     var configurationSnippet: String {
         """
-        "apple-calendar": {
+        "kalends": {
           "command": "\(bridgePath)"
         }
         """

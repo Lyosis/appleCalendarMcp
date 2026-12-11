@@ -11,10 +11,10 @@ enum BridgeReply {
     static let unreachableCode = -32002
 
     static let unreachableMessage = """
-        apple-calendar-mcp: the helper did not answer — it may be stopped, \
+        Kalends: the helper did not answer — it may be stopped, \
         being reinstalled or not registered. The request may or may not have \
         been carried out: check before retrying a change. If this persists, \
-        run `apple-calendar-mcp --agent-status`.
+        run `kalends-mcp --agent-status`.
         """
 
     /// The error for `message`, under its own id; nil for a notification,

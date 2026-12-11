@@ -7,7 +7,7 @@ import Testing
 struct ClientPolicyTests {
     typealias P = FakeProcesses.Process
 
-    private static let bridge = "/Users/me/Applications/AppleCalendarMCP.app/Contents/MacOS/apple-calendar-mcp-bridge"
+    private static let bridge = "/Users/me/Applications/Kalends.app/Contents/MacOS/kalends-mcp-bridge"
     private static let disclaimer = "/Applications/Claude.app/Contents/Helpers/disclaimer"
 
     /// The measured chain: Claude (100), its disclaimer (200), the bridge (300),
@@ -42,7 +42,7 @@ struct ClientPolicyTests {
     @Test("A link named like the bridge but leading elsewhere is refused")
     func disguisedLink() {
         let processes = claudeDesktop()
-        let fake = "/tmp/x/AppleCalendarMCP.app/Contents/MacOS/apple-calendar-mcp-bridge"
+        let fake = "/tmp/x/Kalends.app/Contents/MacOS/kalends-mcp-bridge"
         processes.table[200] = P(parent: 100, started: 2_000, name: "disclaimer",
                                  arguments: [Self.disclaimer, "--pgroup", "--", fake])
         processes.links[fake] = "/tmp/x/evil"
@@ -65,7 +65,7 @@ struct ClientPolicyTests {
         ["/Applications/Claude.app/Contents/Helpers/disclaimer"],
         ["/Applications/Claude.app/Contents/Helpers/disclaimer", "--pgroup", "--"],
         ["/Applications/Claude.app/Contents/Helpers/disclaimer",
-         "/Users/me/Applications/AppleCalendarMCP.app/Contents/MacOS/apple-calendar-mcp-bridge"],
+         "/Users/me/Applications/Kalends.app/Contents/MacOS/kalends-mcp-bridge"],
     ] as [[String]?])
     func unfamiliarArguments(_ arguments: [String]?) {
         let processes = claudeDesktop()
