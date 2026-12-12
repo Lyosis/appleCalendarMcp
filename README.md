@@ -239,6 +239,20 @@ The scratch path matters in a checkout inside iCloud Drive, for the reason the
 build script stages in `/tmp`: the file provider marks the test bundle with
 attributes `codesign` refuses, and `swift test` then fails to sign it.
 
+### Notarising
+
+```sh
+xcrun notarytool store-credentials <profile> --apple-id <Apple ID> --team-id <team>   # once
+Scripts/notarize.sh --profile <profile> --sign "<Developer ID Application identity>"
+```
+
+The script refuses a working tree with uncommitted or untracked changes, so
+every zip comes from one commit. It builds a fresh copy outside
+`~/Applications`, submits it, staples the ticket, and checks the zip that will
+ship — unpacked again — for its version, its Developer ID signature, the
+stapled ticket and Gatekeeper's `Notarized Developer ID` verdict. The result is
+`dist/Kalends-<version>.zip`; an existing one is never overwritten.
+
 ### Changing the signing certificate
 
 Moving to another certificate — from Apple Development to Developer ID, or to a
