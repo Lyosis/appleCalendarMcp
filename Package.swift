@@ -38,46 +38,46 @@ let package = Package(
     ],
     products: [
         // Runs as a launch agent, holds the calendar permission.
-        .executable(name: "kalends-mcp", targets: ["AppleCalendarMCP"]),
+        .executable(name: "kalends-mcp", targets: ["KalendsMCP"]),
         // Spawned by the MCP client, forwards messages to the helper.
-        .executable(name: "kalends-mcp-bridge", targets: ["AppleCalendarBridge"]),
+        .executable(name: "kalends-mcp-bridge", targets: ["KalendsBridge"]),
         // The bundle's main executable: the window where setup happens.
-        .executable(name: "Kalends", targets: ["AppleCalendarMCPApp"]),
+        .executable(name: "Kalends", targets: ["KalendsApp"]),
     ],
     targets: [
         .target(
-            name: "AppleCalendarIPC",
-            path: "Sources/AppleCalendarIPC",
+            name: "KalendsIPC",
+            path: "Sources/KalendsIPC",
             swiftSettings: strictConcurrency
         ),
         // Permission, agent registration and process inspection: what the
         // installer window and the helper need from the system. Shared rather
         // than duplicated, so each is implemented once.
         .target(
-            name: "AppleCalendarSetup",
-            path: "Sources/AppleCalendarSetup",
+            name: "KalendsSetup",
+            path: "Sources/KalendsSetup",
             swiftSettings: strictConcurrency
         ),
         .executableTarget(
-            name: "AppleCalendarMCP",
-            dependencies: ["AppleCalendarIPC", "AppleCalendarSetup"],
-            path: "Sources/AppleCalendarMCP",
+            name: "KalendsMCP",
+            dependencies: ["KalendsIPC", "KalendsSetup"],
+            path: "Sources/KalendsMCP",
             swiftSettings: strictConcurrency,
             linkerSettings: embeddedPlist("Resources/Info.plist")
         ),
         .executableTarget(
-            name: "AppleCalendarBridge",
-            dependencies: ["AppleCalendarIPC"],
-            path: "Sources/AppleCalendarBridge",
+            name: "KalendsBridge",
+            dependencies: ["KalendsIPC"],
+            path: "Sources/KalendsBridge",
             swiftSettings: strictConcurrency,
             linkerSettings: embeddedPlist("Resources/BridgeInfo.plist")
         ),
         // No embedded plist: this one is the bundle's main executable, so the
         // bundle's own Info.plist is what the system reads.
         .executableTarget(
-            name: "AppleCalendarMCPApp",
-            dependencies: ["AppleCalendarSetup"],
-            path: "Sources/AppleCalendarMCPApp",
+            name: "KalendsApp",
+            dependencies: ["KalendsSetup"],
+            path: "Sources/KalendsApp",
             resources: [.process("Resources")],
             swiftSettings: strictConcurrency
         ),
@@ -86,9 +86,9 @@ let package = Package(
         // mistakes were. EventKit itself is not
         // exercised here: that needs a granted process and a test calendar.
         .testTarget(
-            name: "AppleCalendarMCPTests",
-            dependencies: ["AppleCalendarMCP", "AppleCalendarBridge"],
-            path: "Tests/AppleCalendarMCPTests",
+            name: "KalendsMCPTests",
+            dependencies: ["KalendsMCP", "KalendsBridge"],
+            path: "Tests/KalendsMCPTests",
             swiftSettings: strictConcurrency
         ),
     ]
