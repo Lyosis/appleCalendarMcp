@@ -110,6 +110,16 @@
         }
       }
     },
+    "Move Kalends to the Applications folder" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déplacez Kalends dans le dossier Applications"
+          }
+        }
+      }
+    },
     "Not granted yet." : {
       "localizations" : {
         "fr" : {
@@ -169,12 +179,32 @@
         }
       }
     },
+    "The background service and your client's configuration point to where Kalends is, so it has to stay in an Applications folder. Move it there, then open it again." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le service d’arrière-plan et la configuration de votre client pointent vers l’emplacement de Kalends : elle doit donc rester dans un dossier Applications. Déplacez-la, puis rouvrez-la."
+          }
+        }
+      }
+    },
     "The system reported a status this version does not recognise." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le système a renvoyé un état inconnu de cette version."
+          }
+        }
+      }
+    },
+    "macOS is running a temporary copy of Kalends because it was opened where it was downloaded. Move it to the Applications folder, then open it again." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS exécute une copie temporaire de Kalends, parce qu’elle a été ouverte là où elle a été téléchargée. Déplacez-la dans le dossier Applications, puis rouvrez-la."
           }
         }
       }

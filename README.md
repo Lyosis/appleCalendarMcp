@@ -114,6 +114,18 @@ permission in System Settings shows up here the next time the window is opened.
 It also says which client is allowed, and prints the configuration line to
 paste into Claude Desktop.
 
+**Move `Kalends.app` into `/Applications` or `~/Applications` before opening
+it.** The helper is bound to the path it was registered from, and the
+configuration line names the bridge by its path. Opened where it was
+downloaded, the app runs from a temporary copy macOS makes and removes again,
+and both would point at a path that is about to disappear. So from anywhere
+other than an Applications folder the window says to move it, offers neither
+the helper nor the configuration line, and `--register-agent` refuses.
+
+Moving the app *after* registering the helper breaks it the same way, and
+nothing can detect that afterwards: remove the helper first, move the app, then
+install the helper again from the window.
+
 The helper never asks for calendar access itself: it is granted here. A process
 that is already running never sees the permission change — macOS keeps the
 status it read first, either way — so the helper checks it in a new process at

@@ -9,6 +9,10 @@ struct SetupWindow: View {
         VStack(alignment: .leading, spacing: 20) {
             header
 
+            if !model.canInstall {
+                LocationWarning(location: model.location)
+            }
+
             VStack(spacing: 0) {
                 accessRow
                 Divider()
@@ -18,7 +22,11 @@ struct SetupWindow: View {
             }
             .background(.quaternary.opacity(0.4), in: .rect(cornerRadius: 10))
 
-            configuration
+            // From the wrong place the snippet would name a path that is about
+            // to stop existing, so it is not offered at all.
+            if model.canInstall {
+                configuration
+            }
 
             if let failure = model.failure {
                 Label(failure, systemImage: "exclamationmark.triangle.fill")
@@ -95,7 +103,7 @@ struct SetupWindow: View {
                 Button { Task { await model.installHelper() } } label: {
                     Text("Install", bundle: .module)
                 }
-                .disabled(model.busy != nil)
+                .disabled(model.busy != nil || !model.canInstall)
             }
         }
     }

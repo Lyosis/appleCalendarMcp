@@ -22,6 +22,12 @@ final class SetupModel {
     private(set) var access: AccessState = .notDetermined
     private(set) var helper: HelperState = .notInstalled
 
+    /// Read once: a running app does not move. Anything but `.installed` means
+    /// the agent and the client configuration would point at the wrong place.
+    let location = BundleLocation.current
+
+    var canInstall: Bool { location == .installed }
+
     /// The action in flight, so the window can disable the rest.
     private(set) var busy: String?
     private(set) var failure: String?
@@ -66,7 +72,11 @@ final class SetupModel {
     }
 
     func installHelper() async {
-        await run("helper") { try ServiceControl.register() }
+        await run("helper") {
+            // The button is disabled in this case; this holds even if it is not.
+            if let refusal = location.refusal { throw SetupFailure(refusal) }
+            try ServiceControl.register()
+        }
     }
 
     func removeHelper() async {
