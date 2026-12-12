@@ -42,6 +42,12 @@ func runSelfTest(attribution: SelfTestAttribution) async -> Bool {
     // Which bundle the runtime resolves decides where SMAppService looks for
     // the agent plist, and which identity TCC records a decision against.
     check("bundle path", Bundle.main.bundlePath, ok: nil)
+    // launchd binds the agent to the path it was registered from.
+    let location = BundleLocation.current
+    check(
+        "bundle location",
+        location == .installed ? "inside an Applications folder" : (location.refusal ?? ""),
+        ok: location == .installed)
     check("parent process", parentProcessDescription(), ok: nil)
     switch attribution {
     case .own:

@@ -36,6 +36,8 @@ if arguments.contains("--help") || arguments.contains("-h") {
 
         Helper agent (only from inside the helper .app bundle):
           --register-agent                Register the launch agent with launchd.
+                                          Refused unless the app is in /Applications
+                                          or ~/Applications.
           --unregister-agent              Remove it.
           --agent-status                  Report its registration state.
 

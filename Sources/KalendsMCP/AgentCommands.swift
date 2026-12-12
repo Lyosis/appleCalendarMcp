@@ -6,6 +6,11 @@ enum AgentCommands {
 
     static func register() -> Bool {
         report("bundle", ServiceControl.bundlePath)
+        // launchd binds the agent to this path: refuse one that will not last.
+        if let refusal = BundleLocation.current.refusal {
+            report("register", "REFUSED — \(refusal)")
+            return false
+        }
         do {
             try ServiceControl.register()
             report("register", "ok")
