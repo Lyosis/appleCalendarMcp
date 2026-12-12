@@ -15,7 +15,7 @@
 	</array>
 	<!-- Advertised on demand: launchd starts the helper on the first message
 	     and not before, so it is not running while nobody is using it.
-	     Must stay identical to machServiceName in Sources/AppleCalendarIPC. -->
+	     Must stay identical to machServiceName in Sources/KalendsIPC. -->
 	<key>MachServices</key>
 	<dict>
 		<key>com.wilfrid.B.kalends.agent</key>

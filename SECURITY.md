@@ -69,7 +69,7 @@ path gets a real bridge, wired to Claude Desktop, and nothing more.
 keychain. Any process running as you could delete that item without a prompt,
 and an empty pin accepted everyone. There is now nothing to delete and nothing
 to set: changing who is allowed means shipping another signed build. It lives
-in `Sources/AppleCalendarMCP/ClientPolicy.swift`.
+in `Sources/KalendsMCP/ClientPolicy.swift`.
 
 **Process ids are checked against start times.** The ancestors are found by
 process id, and an ancestor can have exited and its id been reused. A parent

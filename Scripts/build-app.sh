@@ -43,7 +43,7 @@ while [ $# -gt 0 ]; do
 done
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-ENTITLEMENTS="$ROOT/Resources/AppleCalendarMCP.entitlements"
+ENTITLEMENTS="$ROOT/Resources/Kalends.entitlements"
 STAGE="$(mktemp -d /tmp/kalends-mcp-build.XXXXXX)"
 APP="$STAGE/Kalends.app"
 DESTINATION="$INSTALL_DIR/Kalends.app"
@@ -63,7 +63,7 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Library/LaunchAgents" "$APP/Conten
 # resource bundle beside the binaries; Bundle.module finds it in the app's
 # Resources folder, and without it every label silently falls back to its
 # English key.
-RESOURCE_BUNDLE="$BIN/kalends-mcp_AppleCalendarMCPApp.bundle"
+RESOURCE_BUNDLE="$BIN/kalends-mcp_KalendsApp.bundle"
 test -d "$RESOURCE_BUNDLE" || {
 	echo "the window's resource bundle is missing from $BIN" >&2
 	exit 1
@@ -168,7 +168,7 @@ done
 # three places that must agree, and a mismatch refuses every connection.
 BRIDGE_SIGNED_AS="$(codesign -dv "$APP/Contents/MacOS/kalends-mcp-bridge" 2>&1 | sed -n 's/^Identifier=//p')"
 BRIDGE_IN_PLIST="$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$ROOT/Resources/BridgeInfo.plist")"
-BRIDGE_IN_CODE="$(sed -n 's/^public let bridgeSigningIdentifier = "\(.*\)"$/\1/p' "$ROOT/Sources/AppleCalendarIPC/IPC.swift")"
+BRIDGE_IN_CODE="$(sed -n 's/^public let bridgeSigningIdentifier = "\(.*\)"$/\1/p' "$ROOT/Sources/KalendsIPC/IPC.swift")"
 if [ "$BRIDGE_SIGNED_AS" != "$BRIDGE_IN_PLIST" ] || [ "$BRIDGE_SIGNED_AS" != "$BRIDGE_IN_CODE" ]; then
 	echo "bridge identifier: signed '${BRIDGE_SIGNED_AS:-none}', plist '${BRIDGE_IN_PLIST:-none}', code '${BRIDGE_IN_CODE:-none}'" >&2
 	echo "the helper would refuse the bridge at run time" >&2
@@ -208,7 +208,7 @@ done
 # A localisation that is declared but not shipped is worse than none: every
 # label falls back to its English key and nothing says why. English is the base
 # language, so it has no table of its own — only the translations do.
-FRENCH="$APP/Contents/Resources/kalends-mcp_AppleCalendarMCPApp.bundle/Contents/Resources/fr.lproj/Localizable.strings"
+FRENCH="$APP/Contents/Resources/kalends-mcp_KalendsApp.bundle/Contents/Resources/fr.lproj/Localizable.strings"
 test -s "$FRENCH" || { echo "the window is missing its French localisation" >&2; exit 1; }
 
 PLIST="$APP/Contents/Library/LaunchAgents/com.wilfrid.B.kalends.agent.plist"
